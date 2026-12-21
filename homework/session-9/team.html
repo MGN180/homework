@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session 09 — Team Vault Directory</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #4338ca;
+      --accent-soft: rgba(67, 56, 202, 0.08);
+      --sky: #0284c7;
+      --mint: #15803d;
+      --amber: #b45309;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 40px 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* Header */
+    .dir-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dir-header h1 {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+    .dir-header p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* Controls: Search, Dept Pills & Sorting */
+    .controls-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+    }
+    .top-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+    }
+    .search-box {
+      padding: 14px 20px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+    .sort-select {
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--card-bg);
+      cursor: pointer;
+      outline: none;
+    }
+    .dept-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .dept-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .dept-btn:hover {
+      color: var(--text);
+      border-color: var(--muted);
+    }
+    .dept-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Results Metadata Bar */
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* Grid Layout */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    /* Member Card */
+    .member-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .member-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .avatar-bubble {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+    }
+    .member-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+    }
+    .member-name {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .member-role {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .tags-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-dept { background: var(--accent-soft); color: var(--accent); }
+    .badge-exp { background: #f1f5f9; color: var(--muted); }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+    }
+    .skill-chip {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .btn-view-profile {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-view-profile:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Modal Overlay */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-window {
+      background: var(--card-bg);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 520px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+    .btn-close-modal {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    /* Empty state */
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--card-bg);
+      border: 2px dashed var(--border);
+      border-radius: 20px;
+      padding: 60px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .empty-state .icon { font-size: 48px; }
+    .empty-state h3 { font-size: 22px; font-weight: 800; color: var(--text); }
+    .empty-state p { color: var(--muted); font-size: 15px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="dir-header">
+      <h1>Team Vault Directory</h1>
+      <p>Search, filter, and discover engineering, design, and product talent.</p>
+    </header>
+
+    <!-- Controls Panel -->
+    <section class="controls-panel">
+      <div class="top-controls">
+        <input
+          type="text"
+          id="search-input"
+          class="search-box"
+          placeholder="Search by name, role, or technical skill (e.g. React, Python)..."
+          autocomplete="off"
+        />
+        <select id="sort-select" class="sort-select">
+          <option value="name-asc">Sort: Name (A to Z)</option>
+          <option value="name-desc">Sort: Name (Z to A)</option>
+          <option value="exp-desc">Sort: Most Experienced</option>
+          <option value="exp-asc">Sort: Newest Joiners</option>
+        </select>
+      </div>
+
+      <div class="dept-pills">
+        <button class="dept-btn active" data-dept="All">All Departments</button>
+        <button class="dept-btn" data-dept="Engineering">Engineering</button>
+        <button class="dept-btn" data-dept="Design">Design</button>
+        <button class="dept-btn" data-dept="Product">Product</button>
+        <button class="dept-btn" data-dept="Marketing">Marketing</button>
+      </div>
+    </section>
+
+    <!-- Results Meta -->
+    <div class="results-meta">
+      <span id="results-count">Showing 10 team members</span>
+      <span id="active-sort-label">Order: Alphabetical</span>
+    </div>
+
+    <!-- Main Grid -->
+    <main>
+      <section id="team-grid" class="team-grid"></section>
+    </main>
+  </div>
+
+  <!-- Profile Detail Modal -->
+  <div id="modal-backdrop" class="modal-backdrop">
+    <div class="modal-window">
+      <button id="btn-close-modal" class="btn-close-modal">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="./team.js"></script>
+</body>
+</html>
