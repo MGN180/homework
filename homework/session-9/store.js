@@ -190,14 +190,22 @@ function renderProducts(list) {
 
   // Handle Empty State:
   if (list.length === 0) {
-    productGrid.innerHTML = `
-      <div class="empty-state">
-        <div class="icon">🔍</div>
-        <h3>No matching products found</h3>
-        <p>No products match "${filterState.searchQuery}" in category "${filterState.selectedCategory}".</p>
-        <button id="btn-reset-filter" class="btn-reset-filter">Clear All Filters</button>
-      </div>
-    `;
+    const emptyState = document.createElement("div");
+    emptyState.className = "empty-state";
+    const icon = document.createElement("span");
+    icon.className = "icon";
+    icon.textContent = "🔍";
+    const heading = document.createElement("h3");
+    heading.textContent = "No matching products found";
+    const message = document.createElement("p");
+    message.textContent = `No products match "${filterState.searchQuery}" in category "${filterState.selectedCategory}".`;
+    const resetButton = document.createElement("button");
+    resetButton.id = "btn-reset-filter";
+    resetButton.className = "btn-reset-filter";
+    resetButton.type = "button";
+    resetButton.textContent = "Clear All Filters";
+    emptyState.append(icon, heading, message, resetButton);
+    productGrid.appendChild(emptyState);
     return;
   }
 
