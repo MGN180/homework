@@ -19,6 +19,3 @@ node session-6/cart.js
 node session-6/analytics.js
 ```
 
-## Persian Git and GitHub resource
-
-- [Connecting a project to GitHub: push and pull (Persian)](https://www.youtube.com/watch?v=ORJjNhp4GBM) — a focused walkthrough of publishing a project and syncing changes.
