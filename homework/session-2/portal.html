@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Global Developer Summit — Registration</title></head>
+<body>
+  <header><h1>Global Developer Summit 2026</h1><p>Registration and workshop schedule portal</p></header>
+  <main>
+    <section id="registration"><h2>Attendee registration</h2>
+      <form action="/register" method="post">
+        <p><label for="full-name">Full name *</label><br><input id="full-name" name="name" type="text" autocomplete="name" required></p>
+        <p><label for="user-email">Email address *</label><br><input id="user-email" name="email" type="email" autocomplete="email" required></p>
+        <p><label for="track-select">Workshop track *</label><br><select id="track-select" name="track" required><option value="">Choose a track</option><option>Frontend Foundations</option><option>Full-Stack Mastery</option><option>AI Engineering</option></select></p>
+        <fieldset><legend>Attendance mode</legend><input id="mode-in-person" name="attendance-mode" type="radio" value="in-person" checked><label for="mode-in-person">In-person attendance</label> <input id="mode-virtual" name="attendance-mode" type="radio" value="virtual"><label for="mode-virtual">Virtual live stream</label></fieldset>
+        <p><label for="special-requests">Dietary and accessibility requirements</label><br><textarea id="special-requests" name="notes" rows="4"></textarea></p>
+        <p><input id="terms-consent" name="terms" type="checkbox" required><label for="terms-consent">I agree to the conference Code of Conduct and Terms *</label></p>
+        <button type="submit">Complete registration</button>
+      </form>
+    </section>
+    <section id="schedule-matrix"><h2>Workshop matrix and pricing</h2>
+      <table><caption>Workshop Schedule &amp; Track Pricing Matrix</caption>
+        <thead><tr><th scope="col">Time</th><th scope="col">Session topic</th><th scope="col">Room</th><th scope="col">Instructor</th><th scope="col">Pricing</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">09:00 AM</th><td>Semantic HTML</td><td>Harbor A</td><td>Maya Chen</td><td>$49</td></tr>
+          <tr><th scope="row">10:30 AM</th><td>Responsive CSS</td><td>Harbor B</td><td>Omar Ali</td><td>$59</td></tr>
+          <tr><th scope="row">01:00 PM</th><td>Modern JavaScript</td><td>Harbor A</td><td>Priya Shah</td><td>$69</td></tr>
+          <tr><th scope="row">03:00 PM</th><td>AI for Web Teams</td><td>Harbor C</td><td>Leo Martin</td><td>$79</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="5">All in-person tickets include breakfast, lunch, and lab equipment access.</td></tr></tfoot>
+      </table>
+    </section>
+  </main>
+  <footer><p>&copy; 2026 Global Developer Summit. All rights reserved.</p></footer>
+</body></html>

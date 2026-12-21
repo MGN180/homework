@@ -1,0 +1,11 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; background-color: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; color: #1e293b; padding: 40px 20px; }
+.page-wrapper { max-width: 760px; margin: 0 auto; }
+.event-card { width: 100%; max-width: 440px; margin: 0 auto; background: #fff; padding: 32px; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 16px 40px #0f172a12; }
+.event-title { font-size: 1.625rem; line-height: 1.35; margin: 16px 0 12px; color: #0f172a; }
+.event-meta { color: #64748b; font-size: .875rem; margin-bottom: 16px; }
+.event-description { background: #f8fafc; margin: 20px 0; padding: 14px 16px; border-radius: 8px; line-height: 1.6; }
+.badge { display: inline-block; background: #fee2e2; color: #b91c1c; font-weight: 700; font-size: .75rem; padding: 4px 12px; border-radius: 9999px; }
+.btn-primary { background: #de3b3d; color: #fff; padding: 12px 16px; border: 0; border-radius: 8px; width: 100%; font: inherit; font-weight: 700; cursor: pointer; transition: background-color .2s ease; }
+.btn-primary:hover { background: #b91c1c; }
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
